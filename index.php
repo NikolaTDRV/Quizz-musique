@@ -37,16 +37,6 @@ $stmt = $pdo->query("
 ");
 $questionnaires = $stmt->fetchAll();
 
-// 📊 Comptage du nombre de questions par questionnaire
-$compteur = $pdo->query("
-    SELECT questionnaire_id, COUNT(*) AS nb_questions
-    FROM questions
-    GROUP BY questionnaire_id
-");
-$nbQuestions = [];
-while ($row = $compteur->fetch(PDO::FETCH_ASSOC)) {
-    $nbQuestions[$row['questionnaire_id']] = $row['nb_questions'];
-}
 
 
 // 📚 CONCEPT : Fonction pour afficher la difficulté

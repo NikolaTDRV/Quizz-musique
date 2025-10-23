@@ -14,12 +14,16 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 // 📚 Chargement de toutes les classes nécessaires
-require_once 'classes/Database.php';
 require_once 'classes/Question.php';
 require_once 'classes/QuestionTexte.php';
 require_once 'classes/QuestionImage.php';
 require_once 'classes/QuestionAudio.php';
 require_once 'classes/Quiz.php';
+
+// Initialisation de la connexion PDO si nécessaire
+require_once 'classes/Database.php';
+$pdo = Database::getConnexion();
+
 
 $theme = $_GET['theme'] ?? '';
 
@@ -63,6 +67,13 @@ try {
 } catch (Exception $e) {
     die("Erreur : " . $e->getMessage());
 }
+// Comptage du nombre de questions par questionnaire
+$questionnaire_id = $_GET['theme'] ?? null;
+
+$stmt = $pdo->prepare("SELECT COUNT(*) AS nb FROM questions WHERE questionnaire_id = ?");
+$stmt->execute([$questionnaire_id]);
+$nbQuestions = $stmt->fetchColumn();
+
 ?>
 
 <!DOCTYPE html>
@@ -85,7 +96,7 @@ try {
             <div class="bg-gradient-to-r <?php echo $themeInfo['couleur']; ?> rounded-2xl p-6 text-white mb-8">
                 <div class="text-4xl mb-2"><?php echo $themeInfo['emoji']; ?></div>
                 <h1 class="text-3xl font-bold mb-2">Quiz <?php echo htmlspecialchars($themeInfo['titre']); ?></h1>
-                <p class="text-white/80">Bonjour <?php echo htmlspecialchars($_SESSION['user_pseudo']); ?> ! Répondez aux 5 questions suivantes</p>
+                <p class="text-white/80">Bonjour <?php echo htmlspecialchars($_SESSION['user_pseudo']); ?> ! Répondez aux <p><?= $nbQuestions ?> questions suivantes</p>
             </div>
         </header>
 

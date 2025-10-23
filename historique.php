@@ -37,7 +37,7 @@ $meilleurePerformance = 0;
 
 foreach ($historique as $score) {
     $totalPoints += $score['score'];
-    $pourcentage = ($score['score'] / $score['total_questions']) * 100;
+    $pourcentage = ($score['score'] / 8) * 100;
     if ($pourcentage > $meilleurePerformance) {
         $meilleurePerformance = $pourcentage;
     }
@@ -138,7 +138,7 @@ $moyenne = $totalParties > 0 ? round($totalPoints / $totalParties, 1) : 0;
                             <?php foreach ($historique as $index => $score): ?>
                                 <?php
                                 // 📚 Calcul du pourcentage
-                                $pourcentage = ($score['score'] / $score['total_questions']) * 100;
+                                $pourcentage = ($score['score'] / 8) * 100;
 
                                 // 📚 Détermination de la couleur selon le score
                                 if ($pourcentage >= 80) {
